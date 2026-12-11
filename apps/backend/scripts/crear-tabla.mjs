@@ -14,6 +14,6 @@ if (!url) {
 const cliente = new pg.Client({ connectionString: url });
 await cliente.connect();
 await cliente.query(readFileSync('db/schema.sql', 'utf8'));
-const { rows } = await cliente.query('SELECT COUNT(*)::int AS total FROM alojamientos');
+const { rows } = await cliente.query('SELECT COUNT(*)::int AS total FROM domusbd.alojamientos');
 console.log(`Tablas listas: ${rows[0].total} alojamientos en la base de datos`);
 await cliente.end();

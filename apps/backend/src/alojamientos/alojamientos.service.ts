@@ -15,13 +15,13 @@ export class AlojamientosService {
 
   // Devuelve todos los alojamientos, ordenados por id
   async findAll(): Promise<Alojamiento[]> {
-    return this.db.consultar<Alojamiento>(`SELECT ${COLUMNAS} FROM alojamientos ORDER BY id`);
+    return this.db.consultar<Alojamiento>(`SELECT ${COLUMNAS} FROM domusbd.alojamientos ORDER BY id`);
   }
 
   // Busca uno por su id; si no existe, responde 404 Not Found
   async findOne(id: number): Promise<Alojamiento> {
     const filas = await this.db.consultar<Alojamiento>(
-      `SELECT ${COLUMNAS} FROM alojamientos WHERE id = $1`,
+      `SELECT ${COLUMNAS} FROM domusbd.alojamientos WHERE id = $1`,
       [id],
     );
     if (filas.length === 0) {
@@ -33,7 +33,7 @@ export class AlojamientosService {
   // Crea uno nuevo con los datos del DTO (ya validados); Postgres le pone el id solo
   async create(dto: CreateAlojamientoDto): Promise<Alojamiento> {
     const filas = await this.db.consultar<Alojamiento>(
-      `INSERT INTO alojamientos (nombre, destino, precio, eco_score)
+      `INSERT INTO domusbd.alojamientos (nombre, destino, precio, eco_score)
        VALUES ($1, $2, $3, $4)
        RETURNING ${COLUMNAS}`,
       [dto.nombre, dto.destino, dto.precio, dto.ecoScore],
