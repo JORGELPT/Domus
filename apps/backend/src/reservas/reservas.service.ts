@@ -14,12 +14,12 @@ export class ReservasService {
 
   // READ: todas las reservas, la más nueva primero
   async findAll(): Promise<Reserva[]> {
-    return this.db.consultar<Reserva>(`SELECT ${COLUMNAS} FROM reservas ORDER BY id DESC`);
+    return this.db.consultar<Reserva>(`SELECT ${COLUMNAS} FROM domusbd.reservas ORDER BY id DESC`);
   }
 
   // READ: una sola; si no existe, 404
   async findOne(id: number): Promise<Reserva> {
-    const filas = await this.db.consultar<Reserva>(`SELECT ${COLUMNAS} FROM reservas WHERE id = $1`, [id]);
+    const filas = await this.db.consultar<Reserva>(`SELECT ${COLUMNAS} FROM domusbd.reservas WHERE id = $1`, [id]);
     if (filas.length === 0) {
       throw new NotFoundException(`No existe la reserva ${id}`);
     }
@@ -30,7 +30,7 @@ export class ReservasService {
   async create(dto: CreateReservaDto): Promise<Reserva> {
     this.revisarFecha(dto.fecha);
     const filas = await this.db.consultar<Reserva>(
-      `INSERT INTO reservas (nombre, cedula, telefono, fecha, huespedes)
+      `INSERT INTO domusbd.reservas (nombre, cedula, telefono, fecha, huespedes)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING ${COLUMNAS}`,
       [dto.nombre, dto.cedula, dto.telefono, dto.fecha, dto.huespedes],
@@ -42,7 +42,7 @@ export class ReservasService {
   async update(id: number, dto: CreateReservaDto): Promise<Reserva> {
     this.revisarFecha(dto.fecha);
     const filas = await this.db.consultar<Reserva>(
-      `UPDATE reservas
+      `UPDATE domusbd.reservas
        SET nombre = $1, cedula = $2, telefono = $3, fecha = $4, huespedes = $5
        WHERE id = $6
        RETURNING ${COLUMNAS}`,
@@ -56,7 +56,7 @@ export class ReservasService {
 
   // DELETE: borra la reserva; si no existe, 404
   async remove(id: number): Promise<void> {
-    const filas = await this.db.consultar(`DELETE FROM reservas WHERE id = $1 RETURNING id`, [id]);
+    const filas = await this.db.consultar(`DELETE FROM domusbd.reservas WHERE id = $1 RETURNING id`, [id]);
     if (filas.length === 0) {
       throw new NotFoundException(`No existe la reserva ${id}`);
     }
