@@ -1,0 +1,41 @@
+/* Variables globales de DOMUS (8.2.3): colores, letras y espacios
+   Estética "arena natural": tonos de tierra, madera y musgo, como un Airbnb ecológico */
+:root {
+  /* Colores (contraste WCAG AA comprobado sobre el fondo y los paneles) */
+  --color-fondo: #ece4d4;        /* arena */
+  --color-superficie: #f6f0e4;   /* crema para paneles y formularios */
+  --color-suave: #dfe6d6;        /* verde salvia para sellos */
+  --color-borde: #d8cdb9;        /* líneas decorativas */
+  --color-borde-campo: #7d776b;  /* borde de inputs (3:1 sobre crema) */
+  --color-primario: #2f5d46;     /* verde musgo */
+  --color-acento: #9a421d;       /* terracota, solo para precios */
+  --color-texto: #1c2420;        /* tinta */
+  --color-texto-suave: #545a52;
+  --color-sobre-primario: #f6f0e4;
+  --color-correcto: #2e7d4f;
+  --color-error: #b3261e;
+  --color-foco: #2563eb;
+  --color-velo: rgba(20, 28, 24, 0.55); /* fondo detrás de los modales */
+
+  /* Tipografía */
+  --fuente-titulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --fuente-texto: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --tamano-texto: 1rem;
+  --tamano-pequeno: 0.875rem;
+  --tamano-logo: 1.375rem;
+
+  /* Espacios (en rem para que crezcan con el tamaño de letra) */
+  --espacio-xs: 0.25rem;
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 2rem;
+  --espacio-xl: 4rem;
+
+  /* Bordes y sombras */
+  --radio: 10rem;           /* píldora */
+  --radio-tarjeta: 1rem;
+  --radio-campo: 0.75rem;
+  --borde-foco: 3px;
+  --sombra: 0 0.0625rem 0.125rem rgba(28, 36, 32, 0.04), 0 0.5rem 1.5rem rgba(28, 36, 32, 0.06);
+  --ancho-maximo: 72rem;
+}

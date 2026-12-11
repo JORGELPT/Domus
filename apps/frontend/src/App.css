@@ -1,0 +1,797 @@
+/* Diseño de DOMUS con convención BEM (8.2.3)
+   Estilo moderno y minimalista: mucho aire, líneas finas y pocos colores */
+
+/* ===== Grilla principal Mobile-First (8.2.4) ===== */
+.contenido {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "alojamientos"
+    "tarifas"
+    "huespedes"
+    "detalles"
+    "preguntas"
+    "reserva";
+  gap: var(--espacio-xl) var(--espacio-l);
+  width: min(100%, var(--ancho-maximo));
+  margin: 0 auto;
+  padding: var(--espacio-xl) var(--espacio-m);
+}
+
+.seccion {
+  min-width: 0; /* Evita que una tabla ancha desborde la columna */
+}
+
+.seccion h2 {
+  margin: 0 0 var(--espacio-l);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.seccion--alojamientos { grid-area: alojamientos; }
+.seccion--tarifas { grid-area: tarifas; }
+.seccion--huespedes { grid-area: huespedes; }
+.seccion--detalles { grid-area: detalles; }
+.seccion--preguntas { grid-area: preguntas; }
+.seccion--reserva { grid-area: reserva; }
+
+/* Paneles de la columna lateral: misma caja blanca y fina */
+.seccion--huespedes,
+.seccion--detalles,
+.seccion--reserva {
+  padding: var(--espacio-l);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-superficie);
+}
+
+.seccion--huespedes h2,
+.seccion--detalles h2,
+.seccion--reserva h2 {
+  margin-bottom: var(--espacio-m);
+  font-size: 1.5rem;
+}
+
+/* La reserva es la acción principal: se destaca en verde */
+.seccion--reserva {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+.seccion--reserva > .boton {
+  border-color: var(--color-sobre-primario);
+  background-color: var(--color-sobre-primario);
+  color: var(--color-primario);
+}
+
+/* Sobre fondos oscuros el contorno de foco pasa a blanco para verse bien */
+.seccion--reserva > :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--color-sobre-primario);
+}
+
+/* Lista de reservas guardadas en Neon (CRUD): cada una es una tarjetita clara sobre el verde */
+.reservas__titulo {
+  margin: var(--espacio-l) 0 var(--espacio-s);
+}
+
+.reservas {
+  display: grid;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservas__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding: var(--espacio-m);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.reservas__datos {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.reservas__botones {
+  display: flex;
+  gap: var(--espacio-s);
+}
+
+.seccion--reserva .mensaje-error {
+  color: var(--color-texto);
+}
+
+/* Tablet: dos columnas */
+@media (min-width: 48em) {
+  .contenido {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "alojamientos alojamientos"
+      "tarifas tarifas"
+      "huespedes detalles"
+      "huespedes reserva"
+      "preguntas preguntas";
+  }
+}
+
+/* Escritorio: tabla y preguntas a la izquierda; herramientas a la derecha.
+   Las preguntas ocupan varias filas para no dejar huecos */
+@media (min-width: 64em) {
+  .contenido {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    grid-template-areas:
+      "alojamientos alojamientos"
+      "tarifas huespedes"
+      "preguntas huespedes"
+      "preguntas detalles"
+      "preguntas reserva";
+    align-items: start;
+  }
+}
+
+/* ===== Navbar con Flexbox (8.2.3) ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-s) max(var(--espacio-m), (100% - var(--ancho-maximo)) / 2);
+  border-bottom: 1px solid var(--color-borde);
+  background-color: rgba(236, 228, 212, 0.88);
+  backdrop-filter: blur(0.75rem);
+}
+
+.navbar__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  min-height: 2.75rem;
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  font-size: var(--tamano-logo);
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+
+.navbar__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__item {
+  position: relative;
+}
+
+/* Alto mínimo de 44px para que sea fácil tocarlo con el dedo */
+.navbar__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-texto-suave);
+  font-size: var(--tamano-pequeno);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: color 0.2s ease-out;
+}
+
+.navbar__enlace:hover {
+  color: var(--color-texto);
+}
+
+/* Submenú: aparece al pasar el ratón o al llegar con Tab */
+.navbar__submenu {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--espacio-m) * -1);
+  z-index: 5;
+  display: none;
+  margin: 0;
+  padding: var(--espacio-xs) var(--espacio-m);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-campo);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra);
+  list-style: none;
+}
+
+.navbar__item:hover .navbar__submenu,
+.navbar__item:focus-within .navbar__submenu {
+  display: block;
+}
+
+@media (min-width: 48em) {
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ===== Logo SVG en línea: colores desde CSS (8.2.9) ===== */
+.logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+.logo__casa {
+  fill: none;
+  stroke: var(--color-texto);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.logo__hoja {
+  fill: var(--color-primario);
+  transition: fill 0.2s ease-out;
+}
+
+.logo__tallo {
+  fill: none;
+  stroke: var(--color-fondo);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.navbar__marca:hover .logo__hoja {
+  fill: var(--color-acento);
+}
+
+/* ===== Hero con video (8.2.7 y 8.2.8) ===== */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 80svh;
+  margin: var(--espacio-s);
+  overflow: hidden;
+  border-radius: var(--radio-tarjeta);
+  color: var(--color-sobre-primario);
+  text-align: center;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__capa {
+  position: absolute;
+  inset: 0;
+  /* Capa oscura para que el título se lea sobre cualquier parte del video */
+  background: linear-gradient(rgba(20, 28, 24, 0.7), rgba(20, 28, 24, 0.85));
+}
+
+.hero__contenido {
+  position: relative;
+  padding: var(--espacio-m);
+  animation: aparecer 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__titulo {
+  margin: 0;
+  font-size: clamp(3rem, 13vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  /* Compensa el espacio de la última letra para que quede centrado */
+  margin-right: -0.2em;
+}
+
+.hero__lema {
+  margin: var(--espacio-s) 0 var(--espacio-l);
+  font-size: var(--tamano-pequeno);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.hero .boton {
+  border-color: var(--color-sobre-primario);
+  background-color: var(--color-sobre-primario);
+  color: var(--color-texto);
+}
+
+.hero__controles {
+  position: absolute;
+  right: var(--espacio-m);
+  bottom: var(--espacio-m);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-s);
+}
+
+.hero__boton {
+  min-height: 2.75rem;
+  padding: var(--espacio-s) var(--espacio-m);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radio);
+  background-color: rgba(20, 28, 24, 0.5);
+  color: var(--color-sobre-primario);
+  font-size: var(--tamano-pequeno);
+  cursor: pointer;
+}
+
+@media (min-width: 48em) {
+  .hero {
+    margin: var(--espacio-m);
+    border-radius: 1.5rem;
+  }
+}
+
+/* ===== Botones ===== */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--espacio-s) var(--espacio-l);
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-family: inherit;
+  font-size: var(--tamano-pequeno);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+}
+
+.boton--borde {
+  border-color: var(--color-borde-campo);
+  background-color: transparent;
+  color: var(--color-texto);
+}
+
+.boton--redondo {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+/* Botón bloqueado mientras haya errores (8.2.16) */
+.boton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Tarjetas animadas a 60 FPS (8.2.10) ===== */
+/* Buscador del catálogo (8.2.19) */
+.buscador {
+  max-width: 24rem;
+  margin-bottom: var(--espacio-m);
+}
+
+/* Aviso cuando la API no responde */
+.mensaje-error {
+  padding: var(--espacio-m);
+  border-left: 4px solid var(--color-error);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-superficie);
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--espacio-m);
+}
+
+/* 2 x 2 en tablet y 4 en fila en escritorio: ninguna tarjeta queda sola */
+@media (min-width: 48em) {
+  .tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .tarjetas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: aparecer 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.25s ease-out;
+}
+
+/* Las tarjetas aparecen una detrás de otra */
+.tarjeta:nth-child(2) { animation-delay: 0.08s; }
+.tarjeta:nth-child(3) { animation-delay: 0.16s; }
+.tarjeta:nth-child(4) { animation-delay: 0.24s; }
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+}
+
+/* Sello del Eco-Score: va arriba de la tarjeta, en su propia línea */
+.tarjeta__sello {
+  align-self: flex-start; /* Es para que no ocupe todo el ancho de la tarjeta */
+  margin-bottom: var(--espacio-s);
+  padding: var(--espacio-xs) var(--espacio-s);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: var(--sombra);
+}
+
+.tarjeta__destino {
+  margin: 0;
+  color: var(--color-texto);
+  font-size: var(--tamano-pequeno);
+  font-weight: 600;
+}
+
+.tarjeta__titulo {
+  margin: var(--espacio-xs) 0;
+  color: var(--color-texto-suave);
+  font-size: 1.125rem;
+}
+
+.tarjeta__precio {
+  margin: 0 0 var(--espacio-s);
+  color: var(--color-texto-suave);
+  font-size: var(--tamano-pequeno);
+}
+
+.tarjeta__precio strong {
+  color: var(--color-acento);
+  font-size: var(--tamano-texto);
+}
+
+/* Prácticas ecológicas como etiquetas pequeñas */
+.tarjeta__practicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs);
+  margin: 0;
+  padding: 0;
+  color: var(--color-primario);
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.tarjeta__practicas li {
+  padding: 0 var(--espacio-s);
+  border-radius: var(--radio);
+  background-color: var(--color-suave);
+}
+
+/* ===== Tabla de tarifas (8.2.2) ===== */
+.tabla {
+  overflow-x: auto; /* En pantallas pequeñas la tabla se desliza sin romper la página */
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-superficie);
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--tamano-pequeno);
+}
+
+.tabla caption {
+  padding: var(--espacio-m) var(--espacio-m) var(--espacio-s);
+  color: var(--color-texto-suave);
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--espacio-m);
+  border-bottom: 1px solid var(--color-borde);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabla thead th {
+  color: var(--color-texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tabla tbody th {
+  font-weight: 600;
+  vertical-align: top;
+}
+
+.tabla tfoot th,
+.tabla tfoot td {
+  border-bottom: none;
+  background-color: var(--color-suave);
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+/* ===== Contador (8.2.13) ===== */
+.contador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-m);
+}
+
+.contador__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-l);
+}
+
+.contador__valor {
+  min-width: 2ch;
+  font-family: var(--fuente-titulos);
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+/* ===== Selector de moneda (8.2.13) ===== */
+.selector {
+  margin-top: var(--espacio-l);
+  padding-top: var(--espacio-l);
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+}
+
+.selector .formulario__etiqueta {
+  display: block;
+  margin: 0 0 var(--espacio-xs);
+  text-align: left;
+}
+
+.selector__opciones {
+  display: flex;
+  margin-top: var(--espacio-m);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-s);
+}
+
+/* La opción elegida se rellena con el color principal */
+.selector .boton[aria-pressed="true"] {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+.selector p {
+  margin-bottom: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.125rem;
+}
+
+/* ===== Acordeón (8.2.14) ===== */
+.acordeon {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.acordeon:first-of-type {
+  border-top: 1px solid var(--color-borde);
+}
+
+.acordeon__boton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-m);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--espacio-m) 0;
+  border: none;
+  background: none;
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acordeon__boton span {
+  color: var(--color-primario);
+  font-family: var(--fuente-texto);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.acordeon__contenido {
+  margin-top: 0;
+  max-width: 40rem;
+  color: var(--color-texto-suave);
+  animation: aparecer 0.25s ease-out;
+}
+
+/* ===== Modal (8.2.14) ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-m);
+  background-color: var(--color-velo);
+  backdrop-filter: blur(0.25rem);
+}
+
+.modal__caja {
+  width: min(100%, 30rem);
+  padding: var(--espacio-l);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra);
+  animation: aparecer 0.25s ease-out;
+}
+
+.modal__caja h2 {
+  margin-top: 0;
+}
+
+.modal__caja p {
+  color: var(--color-texto-suave);
+}
+
+/* ===== Formulario (8.2.5, 8.2.6, 8.2.15 y 8.2.16) ===== */
+.formulario {
+  display: grid;
+  padding: var(--espacio-l);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--color-superficie);
+}
+
+.formulario h2 {
+  margin: 0 0 var(--espacio-s);
+  font-size: 1.75rem;
+}
+
+.formulario__etiqueta {
+  margin-top: var(--espacio-m);
+  font-size: var(--tamano-pequeno);
+  font-weight: 600;
+}
+
+.formulario__campo {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: var(--espacio-xs);
+  padding: var(--espacio-s) var(--espacio-m);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-campo);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: inherit;
+  font-size: var(--tamano-texto);
+}
+
+.formulario__campo--barra {
+  padding: 0;
+  border: none;
+  background: none;
+  accent-color: var(--color-primario);
+}
+
+.formulario__ayuda,
+.formulario__error {
+  margin-top: var(--espacio-xs);
+  font-size: 0.8125rem;
+}
+
+.formulario__ayuda {
+  color: var(--color-texto-suave);
+}
+
+/* Aviso de error al momento (8.2.16) */
+.formulario__error {
+  color: var(--color-error);
+}
+
+/* Aviso de que se publicó bien (8.2.20) */
+.formulario__aviso {
+  margin-top: var(--espacio-s);
+  color: var(--color-correcto);
+  font-weight: 600;
+}
+
+/* Formulario de publicar: separado de las tarjetas y no tan ancho (8.2.20) */
+.formulario--publicar {
+  max-width: 32rem;
+  margin-top: var(--espacio-l);
+}
+
+.formulario--publicar .boton {
+  justify-self: start;
+  margin-top: var(--espacio-m);
+}
+
+/* Borde verde o rojo apenas el usuario escribe algo (no antes) */
+.formulario__campo:not(:placeholder-shown):valid {
+  border-color: var(--color-correcto);
+}
+
+.formulario__campo:not(:placeholder-shown):invalid {
+  border-color: var(--color-error);
+}
+
+/* La fecha no tiene placeholder: no se pinta de rojo hasta que el usuario la toca */
+.formulario__campo[type="date"]:invalid:not(:user-invalid) {
+  border-color: var(--color-borde-campo);
+}
+
+.formulario__campo:focus-visible {
+  border-color: var(--color-foco);
+}
+
+.formulario__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-l);
+}
+
+/* Ventana modal nativa del formulario (<dialog>) */
+.dialogo {
+  width: min(100% - 2rem, 32rem);
+  max-height: calc(100svh - 2rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--radio-tarjeta);
+  background: none;
+  box-shadow: var(--sombra);
+  color: var(--color-texto);
+}
+
+.dialogo::backdrop {
+  background-color: var(--color-velo);
+  backdrop-filter: blur(0.25rem);
+}
+
+/* ===== Pie ===== */
+.pie {
+  padding: var(--espacio-l) var(--espacio-m);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-size: var(--tamano-pequeno);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* ===== Animación (solo transform y opacity: 60 FPS) ===== */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
