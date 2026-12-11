@@ -18,7 +18,7 @@ const valoresIniciales: FormValues = {
 };
 
 // Fecha de hoy en formato aaaa-mm-dd, que es el que usa el input de tipo date
-// toISOString usa la hora de Londres, por eso le resto la diferencia de horas de aquí
+// usa la hora de Londres, por eso le resto la diferencia de horas de aquí
 const ahora = new Date();
 const hoy = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
