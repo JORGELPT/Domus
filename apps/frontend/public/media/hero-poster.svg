@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Imagen de espera del Hero (poster): se ve mientras carga el video o si el video no carga -->
+  <!-- Es un paisaje de montañas dibujado a mano en SVG: pesa muy poco y carga rápido en redes lentas -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3a32"/>
+      <stop offset="1" stop-color="#5f8f6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cielo)"/>
+  <circle cx="1180" cy="260" r="90" fill="#f4f1ea" opacity="0.85"/>
+  <path d="M0 620 L260 380 L480 560 L760 300 L1040 580 L1300 400 L1600 600 L1600 900 L0 900 Z" fill="#2c5446"/>
+  <path d="M0 720 L320 540 L620 700 L900 520 L1220 720 L1600 560 L1600 900 L0 900 Z" fill="#1d3a32"/>
+  <path d="M0 820 L400 700 L800 820 L1200 700 L1600 800 L1600 900 L0 900 Z" fill="#0f1a17"/>
+</svg>
