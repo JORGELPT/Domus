@@ -1,0 +1,61 @@
+/* Estilos base de la página (Mobile-First) */
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--tamano-texto);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+/* La barra superior es fija: los saltos a #id dejan espacio para ella */
+[id] {
+  scroll-margin-top: 7rem;
+}
+
+/* Contorno azul que muestra dónde está el teclado (8.2.6) */
+:focus-visible {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: 3px;
+}
+
+/* Si el usuario pide menos movimiento, las animaciones casi no duran (8.2.10) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
