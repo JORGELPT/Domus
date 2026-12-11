@@ -1,0 +1,21 @@
+# Dependencias y compilados
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+coverage/
+
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+*.local
+.neon
+
+# Registros y editores
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+.claude/
