@@ -25,8 +25,9 @@ async function bootstrap() {
   // Si algo no cumple, responde 400 Bad Request con los mensajes de error
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true, // Borra los campos que no están en el DTO
-      forbidNonWhitelisted: true, // Y si mandan campos de más, responde 400
+      whitelist: true, // Solo acepta los campos que están en el DTO
+      forbidNonWhitelisted: true, // Si mandan campos de más, responde 400
+      transform: true, // Convierte el JSON en un objeto de la clase del DTO
     }),
   );
 

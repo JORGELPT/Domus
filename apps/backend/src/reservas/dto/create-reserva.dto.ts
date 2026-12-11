@@ -1,8 +1,10 @@
 // create-reserva.dto.ts: es el molde de lo que manda el formulario "Reserva tu estadía"
 // Uso las mismas reglas que valida React, así el servidor también se protege si alguien manda datos sin el formulario
 import { IsDateString, IsInt, IsString, Length, Matches, Max, Min } from 'class-validator';
+import { Transform } from 'class-transformer'; // Para quitar los espacios de los lados antes de validar
 
 export class CreateReservaDto {
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString({ message: 'El nombre tiene que ser texto' })
   @Length(3, 80, { message: 'El nombre debe tener de 3 a 80 letras' })
   readonly nombre: string;
