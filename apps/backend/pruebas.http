@@ -1,0 +1,33 @@
+### Pruebas de la práctica 18
+### Se abren con la extensión REST Client de VS Code (botón "Send Request")
+### o se copian a Thunder Client o Postman
+
+### 1. Lista completa -> 200 OK
+GET http://localhost:3000/alojamientos
+
+### 2. Un solo alojamiento -> 200 OK
+GET http://localhost:3000/alojamientos/2
+
+### 3. Un id que no existe -> 404 Not Found
+GET http://localhost:3000/alojamientos/99
+
+### 4. Crear uno bien -> 201 Created
+POST http://localhost:3000/alojamientos
+Content-Type: application/json
+
+{
+  "nombre": "Villa Solar Cabarete",
+  "destino": "Puerto Plata",
+  "precio": 4500,
+  "ecoScore": 4.7
+}
+
+### 5. Crear uno con datos malos -> 400 Bad Request (el DTO lo rechaza)
+POST http://localhost:3000/alojamientos
+Content-Type: application/json
+
+{
+  "nombre": "A",
+  "precio": -10,
+  "ecoScore": 9
+}
